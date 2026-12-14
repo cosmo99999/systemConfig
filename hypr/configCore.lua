@@ -5,7 +5,8 @@ local menu        = "hyprlauncher"
 
 hl.on("hyprland.start", function () 
   hl.exec_cmd("nm-applet")
-  hl.exec_cmd("hyprpaper & quickshell")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("quickshell -c " .. QUICKSHELLCONFIG );
 end)
 
 
@@ -170,7 +171,7 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind(mainMod .. " + HOME", hl.dsp.exec_cmd("hyprshot -m region"))
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal .. [[ --working-directory "$(hyprcwd)"]]))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal .. [[ -e $SHELL -ic "taskManager;"]]))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal .. [[ -e $SHELL -ic "]] .. TASKMANAGERPATH .. [[;"]]))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(terminal .. [[ -e $SHELL -ic "opener; clear; exec $SHELL"]]))
 
 -- Move focus with mainMod + arrow keys
