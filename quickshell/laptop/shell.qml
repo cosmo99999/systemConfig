@@ -31,6 +31,7 @@ ShellRoot {
     property int memUsage: 0
     property int diskUsage: 0
     property int volumeLevel: 0
+    property string batteryPercentage: ""
     property string activeWindow: "Window"
     property string currentLayout: "Tile"
 
@@ -101,6 +102,19 @@ ShellRoot {
                 var total = parseInt(parts[1]) || 1;
                 var used = parseInt(parts[2]) || 0;
                 memUsage = Math.round(100 * used / total);
+            }
+        }
+        Component.onCompleted: running = true
+    }
+    Process {
+        id: batteryProc
+        command: ["sh", "-c", "upower -b | grep percentage"]
+        stdout: SplitParser {
+            onRead: data => {
+                if (!data)
+                    return;
+                var trimmed = data.split(":");
+                batteryPercentage = trimmed[1].trim();
             }
         }
         Component.onCompleted: running = true
@@ -177,6 +191,7 @@ ShellRoot {
             memProc.running = true;
             diskProc.running = true;
             volProc.running = true;
+            batteryProc.running = true;
         }
     }
 
@@ -233,18 +248,6 @@ ShellRoot {
 
                     Item {
                         width: 8
-                    }
-
-                    Rectangle {
-                        Layout.preferredWidth: 24
-                        Layout.preferredHeight: 24
-                        color: "transparent"
-
-                        Image {
-                            anchors.fill: parent
-                            source: "file:///home/tony/.config/quickshell/icons/tonybtw.png"
-                            fillMode: Image.PreserveAspectFit
-                        }
                     }
 
                     Item {
@@ -442,21 +445,17 @@ ShellRoot {
                         Layout.rightMargin: 8
                         color: root.colMuted
                     }
+                    Item {
+                        width: 8
+                    }
+
                     Text {
-                        text: "SoundControl"
+                        text: batteryPercentage.trim()
+                        color: root.colYellow
                         font.pixelSize: root.fontSize
                         font.family: root.fontFamily
                         font.bold: true
-                        color: root.colGreen
-                        Layout.rightMargin : 8
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: launchVolumeMenu.running = true
-                        }
-                    }
-                    Item {
-                        width: 8
+                        Layout.rightMargin: 8
                     }
                 }
             }
