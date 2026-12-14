@@ -1,0 +1,1 @@
+create hyprland.lua file and require core, add monitor and whatever else
