@@ -3,7 +3,6 @@
 export DEBUGINFOD_URLS=""
 # If not running interactively, don't do anything
 source /home/roryc/Documents/coding/scripts/bash/opener.sh
-source /home/roryc/Documents/coding/scripts/bash/taskManager.sh
 source /home/roryc/vulkansdk/1.4.357.1/setup-env.sh
 [[ $- != *i* ]] && return
 
